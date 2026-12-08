@@ -51,6 +51,7 @@ jobs:
           sed -i "s/__FIREBASE_API_KEY__/$FIREBASE_API_KEY/" firebase-config.js
           cp index.html styles.css firebase-config.js _site/
           cp js/app.js js/domain.js js/repository.js _site/js/
+          cp -r figma-review _site/figma-review
           touch _site/.nojekyll
       - name: Upload website
         uses: actions/upload-pages-artifact@v4

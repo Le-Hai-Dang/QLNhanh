@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng kết công việc 2026</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <style>
+    :root {
+      font-family: Roboto, system-ui, sans-serif;
+      color: var(--on-surface);
+      background: var(--surface);
+      --primary: #b91a24;
+      --on-surface: #211f20;
+      --on-surface-variant: #595356;
+      --outline: #81777a;
+      --outline-variant: #e2dcde;
+      --surface: #fff;
+      --surface-container-low: #f8f6f7;
+      --shape-small: 8px;
+      --shape-medium: 12px;
+      --section-gap: clamp(32px, 5vw, 56px);
+      --card-padding: clamp(16px, 2.4vw, 24px);
+      --title-medium-size: 1rem;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100%, 1160px); margin-inline: auto; padding: 32px clamp(16px, 4vw, 32px) 64px; }
+    p { margin: 0; color: var(--on-surface-variant); line-height: 1.5; }
+
+    .report-header {
+      position: relative;
+      padding: 24px 16px;
+      text-align: center;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--shape-medium);
+      background: var(--surface);
+    }
+
+    .report-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 32px;
+      height: 2px;
+      border-radius: 0 0 2px 2px;
+      background: var(--primary);
+      transform: translateX(-50%);
+    }
+
+    .report-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .report-logo {
+      display: block;
+      width: auto;
+      height: 36px;
+      flex: none;
+    }
+    .report-header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .report-year { color: var(--primary); }
+    .report-header p { font-size: .875rem; }
+
+    .work-section { margin-block-start: var(--section-gap); }
+    .report-header + .work-section { margin-block-start: 24px; }
+    .work-section + .work-section {
+      padding-block-start: var(--section-gap);
+      border-block-start: 1px solid var(--outline-variant);
+    }
+    .section-header { margin-block-end: 24px; }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.286;
+      text-wrap: balance;
+    }
+    .section-description {
+      margin-top: 8px;
+      text-wrap: pretty;
+    }
+    .section-description p + p { margin-top: 8px; }
+
+    .card {
+      min-width: 0;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--shape-medium);
+      background: var(--surface);
+    }
+
+    .card-title, .flutter-product figcaption, .audit summary {
+      font-size: var(--title-medium-size);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .card-title { margin: 0 0 8px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(8px, 2vw, 16px);
+      max-width: 560px;
+    }
+
+    .stat {
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      padding: var(--card-padding);
+      background: var(--surface-container-low);
+    }
+
+    .stat strong {
+      color: var(--primary);
+      font-size: clamp(2.25rem, 5vw, 2.8125rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.045em;
+      line-height: 1;
+    }
+    .stat span { color: var(--on-surface-variant); font-size: .875rem; line-height: 1.4286; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stats.is-counted .stat strong { animation: stat-emphasis 340ms ease-in-out; }
+    }
+
+    @keyframes stat-emphasis {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+
+    .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0 16px; }
+    input { flex: 1; min-width: 0; min-height: 48px; font: inherit; border: 1px solid var(--outline); background: var(--surface); border-radius: var(--shape-small); padding: 8px 16px; color: inherit; }
+    .count { font-size: .875rem; color: var(--on-surface-variant); }
+    .wrap { overflow: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .875rem; text-align: left; }
+    th { position: sticky; top: 0; background: var(--surface-container-low); color: var(--on-surface-variant); font-weight: 600; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--outline-variant); vertical-align: top; line-height: 1.4286; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface-container-low); }
+    a { color: inherit; font-weight: 600; text-decoration-color: var(--outline); text-underline-offset: .2em; }
+    a:hover { color: var(--primary); text-decoration-color: currentColor; }
+    :is(a, input, summary, video):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    .wrap a:focus-visible, .video-card video:focus-visible, .certificate-card a:focus-visible, .slide-cover:focus-visible { outline-offset: -2px; }
+    .empty { text-align: center; padding: 32px; color: var(--on-surface-variant); }
+
+    @media (max-width: 600px) {
+      main { padding: 16px 16px 48px; }
+      .report-header { padding: 16px 12px; }
+      .report-logo { height: 28px; }
+      .report-header h1 { font-size: 1.5rem; line-height: 1.3333; }
+    }
+
+    .evidence-card {
+      max-width: 840px;
+      margin: 24px auto 0;
+      padding: var(--card-padding);
+    }
+    .evidence-header { margin-bottom: 16px; }
+    .evidence-header .card-title { margin: 0; font-size: 1.375rem; line-height: 1.273; text-wrap: balance; }
+    .quality-result { margin-top: 4px; font-size: 1rem; text-wrap: pretty; }
+    .quality-result strong { color: var(--primary); white-space: nowrap; }
+    .evidence-image { display: block; min-width: 0; border-radius: var(--shape-small); cursor: zoom-in; }
+    .evidence-image img { display: block; width: 100%; height: auto; border-radius: inherit; }
+    .jira-preview { max-width: 640px; margin-inline: auto; }
+    .tiktok-preview { border: 1px solid var(--outline-variant); }
+    .feedback-gallery, .feedback-row { display: grid; gap: 12px; }
+    .feedback-row { grid-template-columns: var(--columns); align-items: start; }
+    @media (max-width: 680px) {
+      .feedback-row { grid-template-columns: 1fr; }
+    }
+    .audit { padding-inline: var(--card-padding); }
+    .audit[open] { padding-bottom: var(--card-padding); }
+    .audit .wrap { border-block-start: 1px solid var(--outline-variant); }
+    .icon-section { margin: 24px 0; }
+    .icon-section .wrap { margin-top: 16px; }
+    .adaptive-table { table-layout: fixed; overflow-wrap: anywhere; }
+    .icon-table th:first-child { width: 40%; }
+    .icon-table :is(th, td):nth-child(2) { width: 88px; text-align: right; }
+    .icon-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .icon-unit { display: none; }
+    .audit summary { min-height: 48px; padding-block: 12px; cursor: pointer; }
+    .audit small { color: var(--on-surface-variant); font-size: .875rem; }
+    .design-table th:first-child { width: 40%; }
+    .design-table td:last-child { color: var(--on-surface-variant); }
+    .work-link-card {
+      display: grid;
+      grid-template-columns: clamp(56px, 15vw, 120px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(12px, 3vw, 24px);
+      padding: var(--card-padding);
+      overflow-wrap: anywhere;
+    }
+    .work-link-card img { display: block; width: 100%; height: auto; max-height: 80px; object-fit: contain; }
+    .work-link-card p { margin-top: 4px; }
+    .slide-card {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(16px, 3vw, 24px);
+      margin: 0 0 16px;
+      padding: var(--card-padding);
+    }
+    .slide-cover {
+      display: block;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--shape-small);
+      overflow: hidden;
+    }
+    .slide-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .slide-card figcaption { padding: 0; }
+    .slide-card p { margin-top: 4px; }
+    .video-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .video-card {
+      margin: 0;
+      overflow: hidden;
+    }
+    .video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #141112;
+    }
+    .video-card figcaption { padding: var(--card-padding); }
+    .video-card h3 { margin-bottom: 4px; }
+    .video-card a { display: inline-flex; align-items: center; min-height: 48px; font-size: .875rem; }
+    @media (max-width: 720px) {
+      .video-gallery { grid-template-columns: minmax(0, 1fr); }
+      .slide-card { grid-template-columns: minmax(0, 1fr); }
+    }
+    .certificate-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 20px;
+    }
+    .certificate-card {
+      position: relative;
+      margin: 0;
+      padding: 7px;
+      overflow: visible;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(
+        135deg,
+        #fff6cf 0%,
+        #d8ab46 18%,
+        #8f6318 38%,
+        #fae69e 54%,
+        #b9892a 74%,
+        #fff2be 90%,
+        #d4a640 100%
+      );
+      background-size: 220% 220%;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .85),
+        inset 0 -2px 4px rgba(92, 62, 12, .45),
+        0 12px 28px rgba(112, 78, 18, .18),
+        0 2px 6px rgba(33, 31, 32, .10);
+      transform-style: preserve-3d;
+      transition: transform 240ms cubic-bezier(.22, 1, .36, 1), box-shadow 260ms ease;
+    }
+    .certificate-card::before,
+    .certificate-card::after {
+      content: "";
+      position: absolute;
+      z-index: 4;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle, #fffef7 0%, #ffe68a 45%, rgba(255, 215, 96, 0) 75%);
+      clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+      filter: drop-shadow(0 0 6px rgba(255, 215, 96, .95));
+      pointer-events: none;
+      opacity: 0;
+    }
+    .certificate-card::before { top: -5px; right: 16px; }
+    .certificate-card::after { bottom: 44px; left: -5px; width: 14px; height: 14px; }
+    .certificate-card:hover {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .95),
+        inset 0 -2px 4px rgba(92, 62, 12, .45),
+        0 20px 40px rgba(145, 102, 24, .28),
+        0 0 22px rgba(235, 192, 82, .35);
+    }
+    .certificate-card a {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 2376 / 1836;
+      padding: 10px;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, #fffdf7 0%, #f4ecd8 100%);
+      box-shadow:
+        inset 0 2px 6px rgba(84, 58, 14, .20),
+        inset 0 0 0 1px rgba(176, 134, 48, .38);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .certificate-card a::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background: radial-gradient(
+        circle 150px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 250, 224, .42),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 220ms ease;
+      pointer-events: none;
+    }
+    .certificate-card:hover a::before { opacity: 1; }
+    .certificate-card a::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      inset: -25% -70%;
+      background: linear-gradient(
+        112deg,
+        transparent 34%,
+        rgba(255, 255, 255, .18) 42%,
+        rgba(255, 252, 232, .82) 48%,
+        rgba(255, 255, 255, .95) 50%,
+        rgba(255, 244, 196, .55) 53%,
+        transparent 60%,
+        rgba(255, 252, 232, .38) 63%,
+        transparent 67%
+      );
+      transform: translateX(-115%);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .certificate-card.is-revealed {
+        animation: gold-frame-flow 3.6s ease-out var(--cert-delay, 0s) 1 forwards;
+      }
+      .certificate-card.is-revealed a::after {
+        animation: cert-sheen 2.3s cubic-bezier(.22, 1, .36, 1) calc(var(--cert-delay, 0s) + .24s) 1 forwards;
+      }
+      .certificate-card.is-revealed::before {
+        animation: cert-sparkle 2.1s ease-in-out calc(var(--cert-delay, 0s) + .84s) 1 forwards;
+      }
+      .certificate-card.is-revealed::after {
+        animation: cert-sparkle 2.1s ease-in-out calc(var(--cert-delay, 0s) + 1.36s) 1 forwards;
+      }
+      .certificate-card:nth-child(2) { --cert-delay: .56s; }
+      .certificate-card:nth-child(3) { --cert-delay: 1.12s; }
+    }
+    @media (max-width: 720px) {
+      .certificate-card:nth-child(2),
+      .certificate-card:nth-child(3) { --cert-delay: 0s; }
+    }
+    @keyframes gold-frame-flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    @keyframes cert-sheen {
+      0% { transform: translateX(-115%); }
+      100% { transform: translateX(115%); }
+    }
+    @keyframes cert-sparkle {
+      0% { opacity: 0; transform: scale(.35) rotate(0deg); }
+      45% { opacity: 1; transform: scale(1.18) rotate(45deg); }
+      100% { opacity: 0; transform: scale(.35) rotate(90deg); }
+    }
+    .certificate-card img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      box-shadow:
+        0 3px 10px rgba(48, 34, 8, .18),
+        0 0 0 1px rgba(176, 134, 48, .32);
+    }
+    .certificate-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      padding: 11px 14px;
+      border-top: 1px solid rgba(181, 136, 53, .38);
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(180deg, #fff 0%, #faf3e0 100%);
+    }
+    .certificate-caption .card-title { margin: 0; }
+    .certificate-note {
+      font-size: .875rem;
+      line-height: 1.4286;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .certificate-note strong {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 720px) {
+      .certificate-gallery { grid-template-columns: minmax(0, 1fr); }
+    }
+    .flutter-examples {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 16px;
+      max-width: 840px;
+      margin-inline: auto;
+    }
+    .flutter-product {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 8px;
+      min-width: 0;
+      margin: 0;
+    }
+    .flutter-product-web { grid-column: span 3; }
+    .flutter-screenshot {
+      display: block;
+      align-self: center;
+      cursor: zoom-in;
+    }
+    .flutter-product-web .flutter-screenshot { align-self: start; }
+    .flutter-screenshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: calc(var(--shape-medium) - 1px);
+    }
+    .flutter-product:not(.flutter-product-web) img {
+      aspect-ratio: 1179 / 2556;
+      object-fit: contain;
+    }
+    @media (max-width: 680px) {
+      .flutter-examples {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 460px;
+      }
+      .flutter-product-web { grid-column: 1 / -1; }
+      .flutter-product-featured-mobile {
+        grid-column: 1 / -1;
+        width: calc((100% - 12px) / 2);
+        justify-self: center;
+      }
+    }
+    @media (max-width: 680px) {
+      .toolbar input { flex-basis: 100%; }
+      .adaptive-table, .adaptive-table tbody { display: block; }
+      .adaptive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .adaptive-table tbody tr {
+        display: grid;
+        align-items: start;
+        gap: 4px 12px;
+        padding: 12px;
+        border-bottom: 1px solid var(--outline-variant);
+      }
+      .adaptive-table tbody tr:last-child { border-bottom: 0; }
+      .adaptive-table tbody td { border: 0; padding: 0; font-size: 14px; }
+      .icon-table tbody tr { grid-template-columns: minmax(0, 1fr) auto; }
+      .icon-table td.icon-count {
+        width: auto;
+        padding: 1px 8px;
+        border-radius: var(--shape-small);
+        background: var(--surface-container-low);
+        white-space: nowrap;
+      }
+      .icon-unit { display: inline; }
+      .icon-table td:last-child { grid-column: 1 / -1; color: var(--on-surface-variant); }
+    }
+  </style>
+</head>
+<body><main>
+  <header class="report-header">
+    <div class="report-brand">
+      <img class="report-logo" src="favicon.png" width="167" height="192" alt="Logo ShareMap">
+      <h1>Tổng kết công&nbsp;việc <span class="report-year">2026</span></h1>
+    </div>
+    <p>Tính đến ngày <time datetime="2026-12-08">08/12/2026</time></p>
+  </header>
+  <section class="work-section" aria-labelledby="flutter-title">
+    <header class="section-header">
+      <h2 id="flutter-title">Flutter Developer</h2>
+      <p class="section-description">Trực tiếp tham gia phát triển ShareMap Business trên web và các ứng dụng di động.</p>
+    </header>
+    <div class="flutter-examples">
+      <figure class="flutter-product flutter-product-web">
+        <figcaption>ShareMap Business</figcaption>
+        <a class="card flutter-screenshot" href="flutter/sharemap-business.png" target="_blank" rel="noopener noreferrer">
+          <img src="flutter/sharemap-business.png" width="3440" height="2004" loading="lazy" alt="Bảng tổng quan trên web ShareMap Business">
+        </a>
+      </figure>
+      <figure class="flutter-product flutter-product-featured-mobile">
+        <figcaption>ShareMap App</figcaption>
+        <a class="card flutter-screenshot" href="flutter/mobile-3.png" target="_blank" rel="noopener noreferrer">
+          <img src="flutter/mobile-3.png" width="1179" height="2556" loading="lazy" alt="Giao diện ShareMap App">
+        </a>
+      </figure>
+      <figure class="flutter-product">
+        <figcaption>UpVan - Tài xế</figcaption>
+        <a class="card flutter-screenshot" href="flutter/mobile-2.png" target="_blank" rel="noopener noreferrer">
+          <img src="flutter/mobile-2.png" width="1179" height="2556" loading="lazy" alt="Giao diện UpVan - Tài xế">
+        </a>
+      </figure>
+      <figure class="flutter-product">
+        <figcaption>UpVan - NV cây dầu</figcaption>
+        <a class="card flutter-screenshot" href="flutter/mobile-1.png" target="_blank" rel="noopener noreferrer">
+          <img src="flutter/mobile-1.png" width="1179" height="2556" loading="lazy" alt="Giao diện UpVan - Nhân viên cây dầu">
+        </a>
+      </figure>
+      <figure class="flutter-product">
+        <figcaption>UpVan - Điều phối</figcaption>
+        <a class="card flutter-screenshot" href="flutter/mobile-4.png" target="_blank" rel="noopener noreferrer">
+          <img src="flutter/mobile-4.png" width="1179" height="2556" loading="lazy" alt="Giao diện UpVan - Điều phối">
+        </a>
+      </figure>
+      <figure class="flutter-product">
+        <figcaption>Fleet App</figcaption>
+        <a class="card flutter-screenshot" href="flutter/mobile-5.png" target="_blank" rel="noopener noreferrer">
+          <img src="flutter/mobile-5.png" width="480" height="1063" loading="lazy" alt="Giao diện Fleet App">
+        </a>
+      </figure>
+    </div>
+    <section class="card evidence-card" aria-labelledby="flutter-quality-title">
+      <header class="evidence-header">
+        <h3 class="card-title" id="flutter-quality-title">Chất lượng triển khai</h3>
+        <p class="quality-result">Một năm phát triển phần mềm. <strong>Chỉ 3 lỗi nhẹ.</strong></p>
+      </header>
+      <a class="evidence-image jira-preview" href="flutter/jira-chat-luong-2026.png" target="_blank" rel="noopener noreferrer">
+        <img src="flutter/jira-chat-luong-2026.png" width="1556" height="804" loading="lazy"
+             alt="Kết quả lọc Jira hiển thị ba lỗi được giao cho Lê Hải Đăng">
+      </a>
+    </section>
+  </section>
+  <section class="work-section" aria-labelledby="ba-ux-ui-title">
+    <header class="section-header">
+      <h2 id="ba-ux-ui-title">BA &amp; UX/UI Designer</h2>
+      <div class="section-description">
+        <p>Đọc tài liệu nghiệp vụ, phân tích yêu cầu tính năng và trao đổi với các bên liên quan để làm rõ phạm vi và luồng xử lý. Theo dõi thay đổi và cập nhật tài liệu yêu cầu trong suốt quá trình triển khai.</p>
+        <p>Dựa trên yêu cầu đã thống nhất, trực tiếp thiết kế UX/UI cho app và web, dựng prototype để trao đổi, chỉnh sửa theo góp ý của đối tác và bàn giao thiết kế cho đội phát triển.</p>
+      </div>
+    </header>
+    <div class="stats">
+      <div class="card stat"><strong>383</strong><span>Frame giao diện app/web</span></div>
+      <div class="card stat"><strong>180</strong><span>Tệp icon thuộc 4 bộ</span></div>
+    </div>
+    <section class="icon-section" aria-labelledby="drive-title">
+      <h3 class="card-title" id="drive-title">Các bộ icon đã thiết kế</h3>
+      <p>180 tệp gồm 12 icon xe và 168 icon khác, tính theo từng phiên bản.</p>
+      <div class="card wrap">
+        <table class="adaptive-table icon-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col">Thư mục</th><th scope="col">Số tệp</th><th scope="col">Ghi chú</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td role="cell"><a href="https://drive.google.com/drive/folders/164jk-Re0sqAU19oWqQ5hTEfKe032D_yI" target="_blank" rel="noopener noreferrer">Bộ icon xe vận tải Vạn Lợi ↗</a></td>
+              <td role="cell" class="icon-count">12<span class="icon-unit" aria-hidden="true"> tệp</span></td>
+              <td role="cell">6 mẫu xe, mỗi mẫu 2 phiên bản</td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><a href="https://drive.google.com/drive/folders/1Xre0YDBseOYAu0EL1BuFJEcVDm_G2cwF" target="_blank" rel="noopener noreferrer">Bộ icon trạng thái sáng/tối ↗</a></td>
+              <td role="cell" class="icon-count">6<span class="icon-unit" aria-hidden="true"> tệp</span></td>
+              <td role="cell">3 trạng thái, mỗi trạng thái có bản sáng và tối</td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><a href="https://drive.google.com/drive/folders/1TvWYPSNHWhhi0sUc8ozVXlDV5wATnDk1" target="_blank" rel="noopener noreferrer">Bộ icon địa danh Việt Nam 3D ↗</a></td>
+              <td role="cell" class="icon-count">81<span class="icon-unit" aria-hidden="true"> tệp</span></td>
+              <td role="cell">Icon địa điểm 3D</td>
+            </tr>
+            <tr role="row">
+              <td role="cell"><a href="https://drive.google.com/drive/folders/1VUc66RiFdRGrpUy2Lz7lKdOkkkN6yBJt" target="_blank" rel="noopener noreferrer">Bộ icon địa danh Việt Nam 2D ↗</a></td>
+              <td role="cell" class="icon-count">81<span class="icon-unit" aria-hidden="true"> tệp</span></td>
+              <td role="cell">Bộ icon 3D tương ứng đang được sử dụng trong <strong><code>sharemap_maplib_flutter</code></strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <details class="card audit">
+      <summary>Tra cứu thiết kế Figma <small>· <span id="files"></span> link Figma</small></summary>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Tìm theo tên hoặc mô tả…" aria-label="Tìm thiết kế">
+        <span class="count" id="count" role="status"></span>
+      </div>
+      <div class="wrap">
+        <table class="adaptive-table design-table" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col">Tên thiết kế</th><th scope="col">Mô tả ngắn</th></tr></thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>Không tìm thấy thiết kế phù hợp.</div>
+      </div>
+    </details>
+    <section class="card evidence-card" id="partner-feedback" aria-labelledby="feedback-title">
+      <header class="evidence-header">
+        <h3 class="card-title" id="feedback-title">Phản hồi của đối tác về thiết kế</h3>
+      </header>
+      <div class="feedback-gallery">
+        <div class="feedback-row" style="--columns: 2.769697fr 2.577236fr">
+          <a class="evidence-image" href="phan-hoi-doi-tac/2026-09-22.png" target="_blank" rel="noopener noreferrer">
+            <img src="phan-hoi-doi-tac/2026-09-22.png" width="914" height="330" alt="22/09/2026 — Lucifer: A confirm design nhé. Nhìn ok á, đầy đủ với dễ hiểu" loading="lazy">
+          </a>
+          <a class="evidence-image" href="phan-hoi-doi-tac/2026-11-19.png" target="_blank" rel="noopener noreferrer">
+            <img src="phan-hoi-doi-tac/2026-11-19.png" width="634" height="246" alt="19/11/2026 — Lucifer: a confirm design nhén. Good á" loading="lazy">
+          </a>
+        </div>
+        <div class="feedback-row" style="--columns: 3.739583fr 3.525773fr">
+          <a class="evidence-image" href="phan-hoi-doi-tac/2026-10-16.png" target="_blank" rel="noopener noreferrer">
+            <img src="phan-hoi-doi-tac/2026-10-16.png" width="718" height="192" alt="16/10/2026 — Lucifer: Design ok rồi nha e, ngon lành á." loading="lazy">
+          </a>
+          <a class="evidence-image" href="phan-hoi-doi-tac/2026-10-09.png" target="_blank" rel="noopener noreferrer">
+            <img src="phan-hoi-doi-tac/2026-10-09.png" width="684" height="194" alt="09/10/2026 — Lucifer: Thiết kế ok á, đơn giản, đủ thông tin là đc" loading="lazy">
+          </a>
+        </div>
+        <div class="feedback-row" style="--columns: 2.392000fr 1.708333fr 2.336449fr">
+          <a class="evidence-image" href="phan-hoi-doi-tac/2026-07-15.png" target="_blank" rel="noopener noreferrer">
+            <img src="phan-hoi-doi-tac/2026-07-15.png" width="598" height="250" alt="15/07/2026 — Lucifer: a Confirm nhen đẹp á" loading="lazy">
+          </a>
+          <a class="evidence-image" href="phan-hoi-doi-tac/2026-03-05.png" target="_blank" rel="noopener noreferrer">
+            <img src="phan-hoi-doi-tac/2026-03-05.png" width="820" height="480" alt="05/03/2026 — Lucifer: ngon lành" loading="lazy">
+          </a>
+          <a class="evidence-image" href="phan-hoi-doi-tac/2026-02-02.png" target="_blank" rel="noopener noreferrer">
+            <img src="phan-hoi-doi-tac/2026-02-02.png" width="500" height="214" alt="02/02/2026 — Lucifer: Ùi ui lẹ dẫy 😚" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section class="work-section" aria-labelledby="video-title">
+    <header class="section-header">
+      <h2 id="video-title">Thiết kế slide &amp; chỉnh sửa video</h2>
+    </header>
+    <figure class="card slide-card">
+      <a class="slide-cover" href="https://docs.google.com/presentation/d/1yj7qB5Pdb65-SlYeWtX--BzuRGVYwXTPDmpT_LBQnpk/edit?slide=id.p1#slide=id.p1"
+         target="_blank" rel="noopener noreferrer">
+        <img src="investor-pitch-deck-cover.jpg" width="1024" height="488" loading="lazy"
+             alt="Ảnh bìa slide Investor Pitch Deck">
+      </a>
+      <figcaption>
+        <a href="https://docs.google.com/presentation/d/1yj7qB5Pdb65-SlYeWtX--BzuRGVYwXTPDmpT_LBQnpk/edit?slide=id.p1#slide=id.p1"
+           target="_blank" rel="noopener noreferrer">Thiết kế slide Investor Pitch Deck&nbsp;↗</a>
+        <p>Thiết kế bộ slide Investor Pitch Deck trên Google Slides.</p>
+      </figcaption>
+    </figure>
+    <div class="video-gallery">
+      <figure class="card video-card">
+        <video id="sharemap-ai-video" src="videos/sharemap-ai.mp4" poster="videos/sharemap-ai.jpg"
+               controls muted playsinline preload="none" aria-labelledby="sharemap-ai-title"></video>
+        <figcaption>
+          <h3 class="card-title" id="sharemap-ai-title">Video giới thiệu ShareMap AI</h3>
+          <a href="https://drive.google.com/file/d/1o2Iqw0QaKbiC5OtStzplavV6NHBuGqJl/view?usp=sharing"
+             target="_blank" rel="noopener noreferrer">Bản gốc trên Drive ↗</a>
+        </figcaption>
+      </figure>
+      <figure class="card video-card">
+        <video src="videos/sharemap-demo.mp4" poster="videos/sharemap-demo.jpg"
+               controls muted playsinline preload="none" aria-labelledby="sharemap-demo-title"></video>
+        <figcaption>
+          <h3 class="card-title" id="sharemap-demo-title">Video demo ShareMap</h3>
+          <a href="https://drive.google.com/file/d/1J75as3Fu_J2IRVlzzGswO1KeaBxLjW26/view?usp=sharing"
+             target="_blank" rel="noopener noreferrer">Bản gốc trên Drive ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="work-section" aria-labelledby="hoso-title">
+    <header class="section-header">
+      <h2 id="hoso-title">Hồ sơ khai báo website</h2>
+    </header>
+    <div class="card work-link-card">
+      <img src="bo-cong-thuong.png" width="646" height="456" alt="Bộ Công Thương — Online.gov.vn">
+      <div><a href="https://drive.google.com/drive/folders/1MBSg1VTpOPId8HYuDlYnxiJx0-Eu_TFd" target="_blank" rel="noopener noreferrer">Thực hiện hồ sơ khai báo website với Bộ Công Thương&nbsp;↗</a><p>Chuẩn bị 6 file hồ sơ phục vụ khai báo website với Bộ Công Thương.</p></div>
+    </div>
+  </section>
+  <section class="work-section" aria-labelledby="napas-title">
+    <header class="section-header">
+      <h2 id="napas-title">Kết nối đối tác NAPAS</h2>
+    </header>
+    <div class="card work-link-card">
+      <img src="napas-logo.png?v=2" width="400" height="107" alt="Logo NAPAS">
+      <div><a href="https://napas.com.vn/lien-he-voi-napas" target="_blank" rel="noopener noreferrer">Kết nối với đối tác NAPAS&nbsp;↗</a><p>Thực hiện kết nối và làm việc với đối tác NAPAS.</p></div>
+    </div>
+  </section>
+
+  <section class="work-section" aria-labelledby="certificates-title">
+    <header class="section-header">
+      <h2 id="certificates-title">Chứng chỉ liên quan</h2>
+    </header>
+    <div class="certificate-gallery">
+      <figure class="card certificate-card">
+        <a href="certificates/claude-code-101.png" target="_blank" rel="noopener noreferrer">
+          <img src="certificates/claude-code-101.png" width="2404" height="1760" loading="lazy"
+               alt="Ảnh chứng nhận hoàn thành khóa Claude Code 101 của Dang Le">
+        </a>
+        <figcaption class="certificate-caption">
+          <h3 class="card-title">Claude Code 101</h3>
+        </figcaption>
+      </figure>
+      <figure class="card certificate-card">
+        <a href="certificates/davinci-resolve-20.png" target="_blank" rel="noopener noreferrer">
+          <img src="certificates/davinci-resolve-20.png" width="2376" height="1836" loading="lazy"
+               alt="Ảnh chứng chỉ Blackmagic Design Certified User — The Editor's Guide to DaVinci Resolve 20 của Đăng Lê (đạt điểm 98/100)">
+        </a>
+        <figcaption class="certificate-caption">
+          <h3 class="card-title">DaVinci Resolve 20</h3>
+          <span class="certificate-note">(Đạt <strong>98/100</strong> điểm)</span>
+        </figcaption>
+      </figure>
+      <figure class="card certificate-card">
+        <a href="certificates/google-digital-marketing-ecommerce.png" target="_blank" rel="noopener noreferrer">
+          <img src="certificates/google-digital-marketing-ecommerce.png" width="2376" height="1836" loading="lazy"
+               alt="Ảnh chứng chỉ Google Coursera — Foundations of Digital Marketing and E-commerce của Đăng Hải Lê">
+        </a>
+        <figcaption class="certificate-caption">
+          <h3 class="card-title">Digital Marketing &amp; E-commerce</h3>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="work-section" aria-labelledby="other-skills-title">
+    <header class="section-header">
+      <h2 id="other-skills-title">Kỹ năng khác</h2>
+      <p class="section-description">Tự xây dựng kênh video ngắn từ đầu để nắm quy trình làm nội dung, tối ưu giữ chân người xem và đọc số liệu tăng trưởng. Kinh nghiệm này có thể hỗ trợ hoạt động truyền thông, quảng bá các sản phẩm của công ty trong năm tới.</p>
+    </header>
+    <section class="card evidence-card" aria-labelledby="tiktok-title">
+      <header class="evidence-header">
+        <h3 class="card-title" id="tiktok-title">Xây dựng kênh TikTok</h3>
+        <p class="quality-result">Đạt <strong>10.017 follower</strong> và <strong>17 triệu lượt xem</strong> từ giữa năm 2026 đến nay.</p>
+      </header>
+      <div class="feedback-row" style="--columns: 1.207547fr 1.481910fr">
+        <a class="evidence-image tiktok-preview" href="tiktok/followers-2026.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="tiktok/followers-2026.jpg" width="1024" height="848" loading="lazy"
+               alt="Thống kê TikTok hiển thị 10.017 tổng số follower và biểu đồ tăng trưởng đến 06/12/2026">
+        </a>
+        <a class="evidence-image tiktok-preview" href="tiktok/engagement-2026.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="tiktok/engagement-2026.jpg" width="1024" height="691" loading="lazy"
+               alt="Thống kê TikTok hiển thị 17 triệu lượt xem bài đăng, 94,6K lượt xem hồ sơ, 632,3K lượt thích, 10,1K bình luận và 130K lượt chia sẻ">
+        </a>
+      </div>
+    </section>
+  </section>
+
+</main><script src="data.js"></script><script>
+const designs = window.FIGMA_DESIGNS || [];
+const body = document.querySelector('#rows');
+const search = document.querySelector('#search');
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
+document.querySelector('#files').textContent = designs.length;
+
+function render() {
+  const query = search.value.trim().toLocaleLowerCase('vi');
+  const visible = designs.filter(({name, description}) =>
+    (name + ' ' + description).toLocaleLowerCase('vi').includes(query)
+  );
+  const content = document.createDocumentFragment();
+
+  for (const {name, url, description} of visible) {
+    const row = document.createElement('tr');
+    row.setAttribute('role', 'row');
+    const title = row.insertCell();
+    title.setAttribute('role', 'cell');
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = name + ' ↗';
+    title.append(link);
+    const detail = row.insertCell();
+    detail.setAttribute('role', 'cell');
+    detail.textContent = description;
+    content.append(row);
+  }
+
+  body.replaceChildren(content);
+  count.textContent = visible.length + ' / ' + designs.length + ' link Figma';
+  empty.hidden = visible.length > 0;
+}
+
+search.addEventListener('input', render);
+render();
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const stats = document.querySelector('.stats');
+let startStatsCount = null;
+if (stats && 'IntersectionObserver' in window && !prefersReducedMotion) {
+  const totals = Array.from(stats.querySelectorAll('strong'), element => ({
+    element,
+    value: Number(element.textContent),
+  }));
+  for (const {element} of totals) element.textContent = '0';
+
+  startStatsCount = () => {
+    let start;
+    function countUp(time) {
+      start ??= time;
+      const progress = Math.min((time - start) / 550, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      for (const {element, value} of totals) {
+        element.textContent = String(Math.round(value * eased));
+      }
+      if (progress < 1) {
+        requestAnimationFrame(countUp);
+      } else {
+        stats.classList.add('is-counted');
+      }
+    }
+    requestAnimationFrame(countUp);
+  };
+}
+
+const certificateCards = document.querySelectorAll('.certificate-card');
+
+function armScrollEffects() {
+  if (!('IntersectionObserver' in window)) return;
+
+  if (startStatsCount) {
+    const statsObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      startStatsCount();
+    }, { threshold: 0.55, rootMargin: '0px 0px -8% 0px' });
+    statsObserver.observe(stats);
+  }
+
+  const videoObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        if (!video.dataset.autoplayed && video.currentTime === 0 && video.paused) {
+          video.dataset.autoplayed = '1';
+          video.play().catch(() => {
+            // Leave the native Play control available when autoplay is blocked.
+          });
+        }
+      } else if (!video.paused) {
+        video.pause();
+      }
+    }
+  }, { threshold: 0.55, rootMargin: '0px 0px -8% 0px' });
+  for (const video of document.querySelectorAll('.video-card video')) {
+    videoObserver.observe(video);
+  }
+
+  if (!prefersReducedMotion) {
+    const certObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.55, rootMargin: '0px 0px -8% 0px' });
+    for (const card of certificateCards) {
+      certObserver.observe(card);
+    }
+  }
+}
+
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    window.addEventListener('scroll', armScrollEffects, { once: true, passive: true });
+  });
+});
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(hover: hover)').matches) {
+  for (const card of certificateCards) {
+    const link = card.querySelector('a');
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * 7;
+      const ry = (px - 0.5) * 7;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      link.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      link.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  }
+}
+</script></body></html>
