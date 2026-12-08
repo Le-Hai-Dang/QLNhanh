@@ -260,7 +260,6 @@
       position: relative;
       margin: 0;
       padding: 7px;
-      overflow: visible;
       border: 0;
       border-radius: 14px;
       background: linear-gradient(
@@ -273,7 +272,6 @@
         #fff2be 90%,
         #d4a640 100%
       );
-      background-size: 220% 220%;
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, .85),
         inset 0 -2px 4px rgba(92, 62, 12, .45),
@@ -282,21 +280,6 @@
       transform-style: preserve-3d;
       transition: transform 240ms cubic-bezier(.22, 1, .36, 1), box-shadow 260ms ease;
     }
-    .certificate-card::before,
-    .certificate-card::after {
-      content: "";
-      position: absolute;
-      z-index: 4;
-      width: 18px;
-      height: 18px;
-      background: radial-gradient(circle, #fffef7 0%, #ffe68a 45%, rgba(255, 215, 96, 0) 75%);
-      clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
-      filter: drop-shadow(0 0 6px rgba(255, 215, 96, .95));
-      pointer-events: none;
-      opacity: 0;
-    }
-    .certificate-card::before { top: -5px; right: 16px; }
-    .certificate-card::after { bottom: 44px; left: -5px; width: 14px; height: 14px; }
     .certificate-card:hover {
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, .95),
@@ -333,58 +316,6 @@
       pointer-events: none;
     }
     .certificate-card:hover a::before { opacity: 1; }
-    .certificate-card a::after {
-      content: "";
-      position: absolute;
-      z-index: 3;
-      inset: -25% -70%;
-      background: linear-gradient(
-        112deg,
-        transparent 34%,
-        rgba(255, 255, 255, .18) 42%,
-        rgba(255, 252, 232, .82) 48%,
-        rgba(255, 255, 255, .95) 50%,
-        rgba(255, 244, 196, .55) 53%,
-        transparent 60%,
-        rgba(255, 252, 232, .38) 63%,
-        transparent 67%
-      );
-      transform: translateX(-115%);
-      pointer-events: none;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .certificate-card.is-revealed {
-        animation: gold-frame-flow 3.6s ease-out var(--cert-delay, 0s) 1 forwards;
-      }
-      .certificate-card.is-revealed a::after {
-        animation: cert-sheen 2.3s cubic-bezier(.22, 1, .36, 1) calc(var(--cert-delay, 0s) + .24s) 1 forwards;
-      }
-      .certificate-card.is-revealed::before {
-        animation: cert-sparkle 2.1s ease-in-out calc(var(--cert-delay, 0s) + .84s) 1 forwards;
-      }
-      .certificate-card.is-revealed::after {
-        animation: cert-sparkle 2.1s ease-in-out calc(var(--cert-delay, 0s) + 1.36s) 1 forwards;
-      }
-      .certificate-card:nth-child(2) { --cert-delay: .56s; }
-      .certificate-card:nth-child(3) { --cert-delay: 1.12s; }
-    }
-    @media (max-width: 720px) {
-      .certificate-card:nth-child(2),
-      .certificate-card:nth-child(3) { --cert-delay: 0s; }
-    }
-    @keyframes gold-frame-flow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-    @keyframes cert-sheen {
-      0% { transform: translateX(-115%); }
-      100% { transform: translateX(115%); }
-    }
-    @keyframes cert-sparkle {
-      0% { opacity: 0; transform: scale(.35) rotate(0deg); }
-      45% { opacity: 1; transform: scale(1.18) rotate(45deg); }
-      100% { opacity: 0; transform: scale(.35) rotate(90deg); }
-    }
     .certificate-card img {
       position: relative;
       z-index: 1;
@@ -758,11 +689,11 @@
       </header>
       <div class="feedback-row" style="--columns: 1.207547fr 1.481910fr">
         <a class="evidence-image tiktok-preview" href="tiktok/followers-2026.jpg" target="_blank" rel="noopener noreferrer">
-          <img src="tiktok/followers-2026.jpg" width="1024" height="848" loading="lazy"
+          <img src="tiktok/followers-2026.webp" width="860" height="713" decoding="async"
                alt="Thống kê TikTok hiển thị 10.017 tổng số follower và biểu đồ tăng trưởng đến 06/12/2026">
         </a>
         <a class="evidence-image tiktok-preview" href="tiktok/engagement-2026.jpg" target="_blank" rel="noopener noreferrer">
-          <img src="tiktok/engagement-2026.jpg" width="1024" height="691" loading="lazy"
+          <img src="tiktok/engagement-2026.webp" width="860" height="581" decoding="async"
                alt="Thống kê TikTok hiển thị 17 triệu lượt xem bài đăng, 94,6K lượt xem hồ sơ, 632,3K lượt thích, 10,1K bình luận và 130K lượt chia sẻ">
         </a>
       </div>
@@ -870,19 +801,6 @@ function armScrollEffects() {
   }, { threshold: 0.55, rootMargin: '0px 0px -8% 0px' });
   for (const video of document.querySelectorAll('.video-card video')) {
     videoObserver.observe(video);
-  }
-
-  if (!prefersReducedMotion) {
-    const certObserver = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-revealed');
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.55, rootMargin: '0px 0px -8% 0px' });
-    for (const card of certificateCards) {
-      certObserver.observe(card);
-    }
   }
 }
 
