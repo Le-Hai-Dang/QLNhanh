@@ -1,10 +1,5 @@
 window.FIGMA_DESIGNS = [
   {
-    "name": "Bản đồ theo dõi — điều chỉnh biểu tượng dấu chân",
-    "url": "https://www.figma.com/make/FjEeHm6ELYiF7TZnIFHxAJ/Remove-Footprint-Icons",
-    "description": "Phương án bỏ biểu tượng dấu chân trên bản đồ theo dõi."
-  },
-  {
     "name": "Theo dõi vị trí và hành trình theo điểm/vùng",
     "url": "https://www.figma.com/design/6JlwPitgRZjrkd4pmxqpsb/SHAR-1264",
     "description": "Vị trí gần nhất, chi tiết hành trình và danh sách theo dõi theo điểm hoặc vùng."
