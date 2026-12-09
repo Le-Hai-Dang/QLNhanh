@@ -1,10 +1,5 @@
 window.FIGMA_DESIGNS = [
   {
-    "name": "Dashboard nhân sự và lộ trình học tập — mẫu tham khảo",
-    "url": "https://www.figma.com/design/APEuURHZobk1SryGKChVHc/Dashboard-HR-Management--Community---Copy---Community-",
-    "description": "Mẫu tham khảo cho trang tổng quan, lộ trình học tập và đăng nhập."
-  },
-  {
     "name": "Bản đồ theo dõi — điều chỉnh biểu tượng dấu chân",
     "url": "https://www.figma.com/make/FjEeHm6ELYiF7TZnIFHxAJ/Remove-Footprint-Icons",
     "description": "Phương án bỏ biểu tượng dấu chân trên bản đồ theo dõi."
@@ -173,16 +168,6 @@ window.FIGMA_DESIGNS = [
     "name": "Biểu tượng vị trí và thao tác xóa",
     "url": "https://www.figma.com/design/HvMWWnVSpmlbaD8fwa3zMt/Untitled",
     "description": "Cặp hình minh họa ghim vị trí và nút xóa."
-  },
-  {
-    "name": "Nhận diện xe Phượng Hoàng Logistics — nhiều góc",
-    "url": "https://www.figma.com/design/V7zRgYiMIDP4Qo8bti7a3R/Untitled",
-    "description": "Mockup bố trí logo và nội dung nhận diện trên thân xe từ nhiều góc."
-  },
-  {
-    "name": "Nhận diện hông xe Phượng Hoàng Logistics",
-    "url": "https://www.figma.com/design/oVZhqaDiI0JoCGwqjKPGtE/Untitled",
-    "description": "Mockup bố trí nhận diện thương hiệu trên hông xe."
   },
   {
     "name": "Quản lý dự án và phân quyền Thiên Phát Lộc E&C",
